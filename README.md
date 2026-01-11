@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DealScout
+
+DealScout is a smart tool that grabs product details (like Price, Title, and Image) from any online store link, such as Amazon, Flipkart, or Myntra.
+
+## How It Works
+
+Instead of just downloading the web page like a normal bot (which often gets blocked), DealScout uses a smart 3-step process:
+
+1.  **Smart Search (Exa)**: First, it asks **Exa** (a search engine for AI) to read the page and give us a short, meaningful summary of the product context.
+2.  **AI Analysis**: An **AI Agent** reads that summary and picks out the exact product details (Price, Name, Rating). This is very accurate because the AI "understands" the page.
+3.  **Safety Net (Local Fallback)**: If the AI misses anything (or if Exa fails), the tool visits the page directly and looks for hidden code labels (like "JSON-LD" or Meta tags) that stores use to describe products to Google.
+
+This combination makes sure we almost always get the correct data, even if the website tries to block bots.
 
 ## Getting Started
 
-First, run the development server:
+1.  **Clone the project**
+    ```bash
+    git clone https://github.com/ratishjain12/DealScout.git
+    cd DealScout
+    ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3.  **Set up API Keys**
+    Create a `.env.local` file in the main folder and add your keys:
+    ```env
+    EXA_API_KEY=your_exa_key_here
+    GROQ_API_KEY=your_groq_key_here
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4.  **Run the App**
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000) to start scouting deals.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Mobile-First Design**: Looks great on your phone.
+- **Universal Support**: Works on most major e-commerce sites.
+- **Dark Mode**: Sleek, modern interface.
